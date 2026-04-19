@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QQ & 微信联系方式</title>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #f0f4ff, #e8ecff);
+            margin: 0;
+            padding: 20px;
+        }
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            padding: 20px;
+            width: 100%;
+        }
+        .app-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: white;
+            font-family: Arial, "Microsoft YaHei", sans-serif;
+            font-size: 16px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.35);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+        .qq-button {
+            background: linear-gradient(135deg, rgba(18,183,245,0.8), rgba(10,132,255,0.7));
+        }
+        .wechat-button {
+            background: linear-gradient(135deg, rgba(123,179,46,0.8), rgba(85,139,47,0.7));
+        }
+        .app-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 28px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.4);
+        }
+        .app-button:active {
+            transform: translateY(0);
+        }
+        .app-icon {
+            font-size: 24px;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="contact-buttons">
+        <!-- QQ 按钮 -->
+        <a href="#" class="app-button qq-button" onclick="openQQ(); return false;">
+            <i class="fa fa-qq app-icon"></i>
+            联系QQ
+        </a>
+
+        <!-- 微信 按钮 -->
+        <a href="#" class="app-button wechat-button" onclick="openWeChat(); return false;">
+            <i class="fa fa-weixin app-icon"></i>
+            联系微信
+        </a>
+    </div>
+
+    <script>
+        function openQQ() {
+            const qqUrl = 'mqqapi://share/to_fri?src_type=app&version=1&file_type=news&title=联系我们&description=点击联系官方QQ&url=https://example.com';
+            const downloadUrl = 'https://im.qq.com/mobileqq/';
+            const startTime = Date.now();
+            window.location.href = qqUrl;
+            setTimeout(() => {
+                if (Date.now() - startTime < 3000) {
+                    window.location.href = downloadUrl;
+                }
+            }, 2000);
+        }
+
+        function openWeChat() {
+            const wechatUrl = 'weixin://dl/business/?ticket=your_ticket';
+            const downloadUrl = 'https://weixin.qq.com/';
+            const startTime = Date.now();
+            window.location.href = wechatUrl;
+            setTimeout(() => {
+                if (Date.now() - startTime < 3000) {
+                    window.location.href = downloadUrl;
+                }
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

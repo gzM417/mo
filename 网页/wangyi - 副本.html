@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Email</title>
+    <!-- 1. Replace with jsdelivr stable CDN (better compatibility, faster access in China) -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.3/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 2. Add "inline basic styles" as fallback (ensure basic beautification even if CDN fails) -->
+    <style>
+        /* Basic style fallback: avoid plain text display */
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: linear-gradient(145deg, #f0f4ff, #e8ecff);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            margin: 0;
+        }
+        .card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.6);
+            width: 100%;
+            max-width: 320px;
+            padding: 32px;
+            text-align: center;
+            position: relative; /* For positioning copy toast */
+        }
+        .email-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(148, 122, 214, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            color: #947AD6;
+            cursor: default; /* Icon is only decorative, no interaction */
+        }
+        .contact-title {
+            font-size: 18px;
+            font-weight: 300;
+            color: #262626;
+            margin: 0 0 24px;
+        }
+        .email-link {
+            font-size: 16px;
+            font-weight: 500;
+            color: #947AD6;
+            text-decoration: none;
+            position: relative;
+            margin: 0 0 32px;
+            display: inline-block;
+            cursor: pointer; /* Indicate clickable for copy */
+        }
+        .email-link:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: rgba(148, 122, 214, 0.6);
+        }
+        .email-link:hover {
+            color: #8268c9; /* Darken color on hover, enhance interaction */
+        }
+        .hint-text {
+            font-size: 12px;
+            color: #71717A;
+            margin: 0;
+        }
+        /* Copy success toast: hidden by default, show after click */
+        .copy-toast {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #262626;
+            color: white;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 4px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none; /* Don't block other elements */
+        }
+        .copy-toast.show {
+            opacity: 1;
+        }
+    </style>
+
+    <!-- 3. Tailwind custom configuration (only supplement core styles, avoid CDN configuration dependency) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        accent: '#947AD6',
+                        neutral: {
+                            50: '#FAFAFA',
+                            100: '#F5F5F5',
+                            600: '#71717A',
+                            800: '#262626'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- 4. Import Google Fonts (add backup link) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Backup font: if Google Fonts fails to load, automatically fallback to system fonts -->
+</head>
+<body>
+    <!-- Main card: use both Tailwind and inline classes (use Tailwind if CDN works, use inline styles if CDN fails) -->
+    <div class="card w-full max-w-sm p-8 flex flex-col items-center">
+        <!-- Copy success toast -->
+        <div class="copy-toast" id="copyToast">Copied to clipboard</div>
+        
+        <div class="email-icon w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent mb-6">
+            <i class="fa fa-envelope-o text-sm"></i>
+        </div>
+        
+        <h3 class="contact-title text-lg font-light text-neutral-800 mb-6 text-center">
+            Contact Us
+        </h3>
+        
+        <!-- Core modification: remove mailto, add click copy event -->
+        <div class="email-link text-base font-medium mb-8" id="emailText" onclick="copyEmail()">
+            gzM15585037137@126.com
+        </div>
+        
+        <p class="hint-text text-xs text-neutral-600 text-center">
+            Click to copy email
+        </p>
+    </div>
+
+    <!-- Copy function script: native JS implementation, no external library dependency -->
+    <script>
+        // Get email text and toast elements
+        const emailText = document.getElementById('emailText');
+        const copyToast = document.getElementById('copyToast');
+
+        // Copy email to clipboard function
+        function copyEmail() {
+            // Get email address (directly get element text, avoid hardcoding duplication)
+            const email = emailText.textContent.trim();
+            
+            // Use browser native Clipboard API to copy (compatibility: supports Chrome 66+, Firefox 63+, Edge 79+)
+            navigator.clipboard.writeText(email)
+                .then(() => {
+                    // Copy success: show toast
+                    copyToast.classList.add('show');
+                    // Hide toast after 2 seconds
+                    setTimeout(() => {
+                        copyToast.classList.remove('show');
+                    }, 2000);
+                })
+                .catch(err => {
+                    // Copy failed (e.g., browser permission restrictions): prompt user to copy manually
+                    copyToast.textContent = 'Copy failed, please copy manually';
+                    copyToast.classList.add('show');
+                    setTimeout(() => {
+                        copyToast.classList.remove('show');
+                    }, 2000);
+                    console.error('Copy failed:', err); // Print error to console for troubleshooting
+                });
+        }
+
+        // Optional: add keyboard interaction (press Enter to copy, improve accessibility)
+        emailText.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault(); // Prevent default behavior (e.g., space scrolling page)
+                copyEmail();
+            }
+        });
+    </script>
+</body>
+</html>

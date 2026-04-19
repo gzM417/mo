@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You Letter to Teacher Jin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4A6FA5',
+                        secondary: '#F2C94C',
+                        accent: '#E76F51',
+                        neutral: '#F8F9FA'
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            }
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+            @keyframes float {
+                0% { transform: translateY(0px); }
+                50% { transform: translateY(-15px); }
+                100% { transform: translateY(0px); }
+            }
+            .liquid-glass-card {
+                background: linear-gradient(145deg, rgba(255,255,255,0.45), rgba(255,255,255,0.25));
+                backdrop-filter: blur(28px);
+                -webkit-backdrop-filter: blur(28px);
+                border: 1px solid rgba(255,255,255,0.5);
+                box-shadow: 0 8px 32px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -1px 0 rgba(255,255,255,0.15);
+            }
+            .liquid-glass-cta {
+                background: linear-gradient(135deg, rgba(74,111,165,0.7), rgba(99,102,241,0.65));
+                backdrop-filter: blur(24px);
+                -webkit-backdrop-filter: blur(24px);
+                border: 1px solid rgba(255,255,255,0.35);
+                box-shadow: 0 8px 32px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.3);
+            }
+            .liquid-glass-inner {
+                background: rgba(255,255,255,0.18);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid rgba(255,255,255,0.25);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen font-sans">
+    <!-- Top decorations -->
+    <div class="absolute top-0 left-0 w-full overflow-hidden h-24 pointer-events-none">
+        <div class="animate-float absolute -top-10 left-[10%] text-secondary/30 text-6xl">
+            <i class="fa fa-star"></i>
+        </div>
+        <div class="animate-float absolute top-5 left-[30%] text-primary/20 text-5xl" style="animation-delay: 1s">
+            <i class="fa fa-heart"></i>
+        </div>
+        <div class="animate-float absolute -top-5 right-[20%] text-accent/20 text-7xl" style="animation-delay: 2s">
+            <i class="fa fa-gift"></i>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-16 max-w-4xl relative z-10">
+        <!-- Title section -->
+        <header class="text-center mb-16">
+            <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-primary text-shadow mb-4 tracking-wide">
+                Thank You Letter to Teacher Jin
+            </h1>
+            <div class="w-32 h-1 bg-secondary mx-auto rounded-full"></div>
+        </header>
+
+        <!-- Main content card -->
+        <div class="liquid-glass-card rounded-2xl p-8 md:p-12 mb-12 card-hover">
+            <div class="prose lg:prose-xl mx-auto">
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    Dear Teacher Jin, time flies, and six years seem to have passed in the blink of an eye. During these long yet fleeting years, you not only taught us knowledge but also guided us with your patience and wisdom,
+                    showing us the direction of growth and transforming us from innocent children into responsible teenagers.
+                </p>
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    I still remember your vivid and interesting explanations in class, which made枯燥的知识 come alive; I remember your figure bent over correcting homework, never slacking even when tired;
+                    I remember your earnest teachings when we were confused, like a lighthouse illuminating our path forward.
+                </p>
+                <p class="text-gray-700 leading-relaxed font-medium">
+                    A thousand words cannot express our gratitude, we just want to say: <span class="text-accent">Teacher Jin, you've worked hard!</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Blessings card -->
+        <div class="bg-gradient-to-r from-primary/90 to-indigo-600 text-white rounded-2xl shadow-xl p-8 md:p-10 text-center transform transition-all duration-500 hover:scale-[1.02]">
+            <h2 class="text-2xl md:text-3xl font-semibold mb-6 flex items-center justify-center">
+                <i class="fa fa-paper-plane mr-3 text-secondary"></i>Our Blessings
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="liquid-glass-inner p-5 rounded-xl">
+                    <i class="fa fa-heartbeat text-3xl mb-3 text-secondary"></i>
+                    <p class="text-lg">Good health and a smiling face always</p>
+                </div>
+                <div class="liquid-glass-inner p-5 rounded-xl">
+                    <i class="fa fa-star text-3xl mb-3 text-secondary"></i>
+                    <p class="text-lg">Smooth work and countless successful students</p>
+                </div>
+                <div class="liquid-glass-inner p-5 rounded-xl">
+                    <i class="fa fa-home text-3xl mb-3 text-secondary"></i>
+                    <p class="text-lg">Happy family and all the best</p>
+                </div>
+                <div class="liquid-glass-inner p-5 rounded-xl">
+                    <i class="fa fa-smile-o text-3xl mb-3 text-secondary"></i>
+                    <p class="text-lg">Good mood every day</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signature section -->
+        <div class="mt-16 text-right">
+            <p class="text-gray-600 italic">Sincerely yours,</p>
+            <p class="text-gray-600 italic">Your Students</p>
+            <p class="text-gray-500 mt-1">Summer 2025</p>
+        </div>
+    </div>
+
+    <!-- Bottom decorations -->
+    <div class="absolute bottom-0 left-0 w-full overflow-hidden h-24 pointer-events-none">
+        <div class="animate-float absolute -bottom-10 right-[15%] text-secondary/30 text-6xl" style="animation-delay: 1.5s">
+            <i class="fa fa-star"></i>
+        </div>
+        <div class="animate-float absolute bottom-5 left-[25%] text-primary/20 text-5xl" style="animation-delay: 0.5s">
+            <i class="fa fa-heart"></i>
+        </div>
+    </div>
+
+    <script>
+        // Page load animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.card-hover, .transform');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 300 + (index * 200));
+            });
+        });
+    </script>
+</body>
+</html>

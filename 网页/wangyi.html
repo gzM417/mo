@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Email</title>
+    <!-- 1. 替换为 jsdelivr 稳定 CDN（兼容性更强，国内访问更快） -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.3/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 2. 增加「内联基础样式」作为降级（即使 CDN 失效，也能保证基础美化） -->
+    <style>
+        /* 基础样式降级：避免纯文字显示 */
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: linear-gradient(145deg, #f0f4ff, #e8ecff);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            margin: 0;
+        }
+        .card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.6);
+            width: 100%;
+            max-width: 320px;
+            padding: 32px;
+            text-align: center;
+            position: relative; /* 用于定位复制提示 */
+        }
+        .email-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(148, 122, 214, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            color: #947AD6;
+            cursor: default; /* 图标仅装饰，无交互 */
+        }
+        .contact-title {
+            font-size: 18px;
+            font-weight: 300;
+            color: #262626;
+            margin: 0 0 24px;
+        }
+        .email-link {
+            font-size: 16px;
+            font-weight: 500;
+            color: #947AD6;
+            text-decoration: none;
+            position: relative;
+            margin: 0 0 32px;
+            display: inline-block;
+            cursor: pointer; /* 提示可点击复制 */
+        }
+        .email-link:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: rgba(148, 122, 214, 0.6);
+        }
+        .email-link:hover {
+            color: #8268c9; /* hover加深颜色，强化交互感 */
+        }
+        .hint-text {
+            font-size: 12px;
+            color: #71717A;
+            margin: 0;
+        }
+        /* 复制成功提示：默认隐藏，点击后显示 */
+        .copy-toast {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #262626;
+            color: white;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 4px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none; /* 不遮挡其他元素 */
+        }
+        .copy-toast.show {
+            opacity: 1;
+        }
+    </style>
+
+    <!-- 3. Tailwind 自定义配置（仅补充核心样式，避免依赖 CDN 配置） -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        accent: '#947AD6',
+                        neutral: {
+                            50: '#FAFAFA',
+                            100: '#F5F5F5',
+                            600: '#71717A',
+                            800: '#262626'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- 4. 引入 Google 字体（增加备用链接） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- 备用字体：若 Google 字体加载失败，自动 fallback 到系统字体 -->
+</head>
+<body>
+    <!-- 主卡片：同时使用 Tailwind 和内联类（CDN 生效则用 Tailwind，失效则用内联样式） -->
+    <div class="card w-full max-w-sm p-8 flex flex-col items-center">
+        <!-- 复制成功提示 -->
+        <div class="copy-toast" id="copyToast">已复制到剪贴板</div>
+        
+        <div class="email-icon w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent mb-6">
+            <i class="fa fa-envelope-o text-sm"></i>
+        </div>
+        
+        <h3 class="contact-title text-lg font-light text-neutral-800 mb-6 text-center">
+            联系我们
+        </h3>
+        
+        <!-- 核心修改：移除mailto，添加点击复制事件 -->
+        <div class="email-link text-base font-medium mb-8" id="emailText" onclick="copyEmail()">
+            gzM15585037137@126.com
+        </div>
+        
+        <p class="hint-text text-xs text-neutral-600 text-center">
+            Click to copy email
+        </p>
+    </div>
+
+    <!-- 复制功能脚本：原生JS实现，不依赖外部库 -->
+    <script>
+        // 获取邮箱文本和提示元素
+        const emailText = document.getElementById('emailText');
+        const copyToast = document.getElementById('copyToast');
+
+        // 复制邮箱到剪贴板函数
+        function copyEmail() {
+            // 获取邮箱地址（直接取元素文本，避免硬编码重复）
+            const email = emailText.textContent.trim();
+            
+            // 使用浏览器原生Clipboard API复制（兼容性：支持Chrome 66+、Firefox 63+、Edge 79+）
+            navigator.clipboard.writeText(email)
+                .then(() => {
+                    // 复制成功：显示提示
+                    copyToast.classList.add('show');
+                    // 2秒后隐藏提示
+                    setTimeout(() => {
+                        copyToast.classList.remove('show');
+                    }, 2000);
+                })
+                .catch(err => {
+                    // 复制失败（如浏览器权限限制）：提示用户手动复制
+                    copyToast.textContent = '复制失败，请手动复制';
+                    copyToast.classList.add('show');
+                    setTimeout(() => {
+                        copyToast.classList.remove('show');
+                    }, 2000);
+                    console.error('复制失败:', err); // 控制台打印错误，便于排查
+                });
+        }
+
+        // 可选：添加键盘交互（按Enter也能复制，提升 accessibility）
+        emailText.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault(); // 阻止默认行为（如空格滚动页面）
+                copyEmail();
+            }
+        });
+    </script>
+</body>
+</html>

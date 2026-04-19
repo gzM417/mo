@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="baidu-site-verification" content="codeva-2sly1M0ww0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MirrorWise | ChatBot</title>
+    <style>
+        /* 1. Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        /* 2. Full Screen Dynamic Background */
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(130deg, #f5f7ff, #e9edff, #dde5ff);
+            background-size: 200% 200%;
+            animation: bgFlow 40s ease-in-out infinite;
+        }
+
+        /* Dynamic Decorative Elements */
+        .bg-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(220, 230, 255, 0.6);
+            z-index: 0;
+            animation: float 25s ease-in-out infinite;
+        }
+        .shape1 { width: 500px; height: 500px; top: -200px; left: -200px; }
+        .shape2 { width: 400px; height: 400px; bottom: -150px; right: -150px; animation-delay: 5s; }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(200, 220, 255, 0.8);
+            z-index: 0;
+            animation: particleFloat 15s ease-in-out infinite;
+        }
+        .p1 { width: 30px; height: 30px; top: 20%; left: 30%; }
+        .p2 { width: 20px; height: 20px; bottom: 30%; left: 20%; animation-delay: 3s; }
+
+        /* 3. Main Content Area */
+        .content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        /* Title */
+        .title {
+            color: #1d1d1f;
+            font-size: 36px;
+            font-weight: 400;
+            margin-bottom: 10px;
+            letter-spacing: -0.03em;
+            opacity: 0;
+            transform: scale(0.95);
+            animation: textFadeIn 1.2s ease forwards;
+        }
+
+        /* --------------------------
+           Apple Liquid Glass Core Styles
+           No Blur! Transparent + Flowing Light + Highlights
+        -------------------------- */
+        .liquid-glass {
+            background: linear-gradient(145deg, rgba(255,255,255,0.25), rgba(255,255,255,0.1));
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 
+                0 4px 12px rgba(108, 142, 255, 0.15),
+                inset 0 1px 2px rgba(255,255,255,0.6),
+                inset 0 -1px 1px rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        /* Liquid Flow Animation */
+        .liquid-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255,255,255,0.3), 
+                transparent
+            );
+            animation: liquidShine 6s infinite linear;
+            z-index: 0;
+        }
+        @keyframes liquidShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Chat Window - Liquid Glass */
+        .chat-container {
+            width: 100%;
+            max-width: 600px;
+            height: 500px;
+            border-radius: 22px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            opacity: 0;
+            transform: scale(0.95);
+            animation: textFadeIn 1.2s ease forwards 0.8s;
+            background: linear-gradient(145deg, rgba(255,255,255,0.35), rgba(255,255,255,0.18));
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(255,255,255,0.45);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(255,255,255,0.12);
+        }
+
+        /* Message List */
+        .message-list {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(108, 142, 255, 0.5) transparent;
+            position: relative;
+            z-index: 1;
+        }
+        .message-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .message-list::-webkit-scrollbar-thumb {
+            background: rgba(108, 142, 255, 0.5);
+            border-radius: 3px;
+        }
+
+        /* Message Bubbles */
+        .message {
+            margin-bottom: 15px;
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            line-height: 1.6;
+            font-size: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        .user-message {
+            background: linear-gradient(145deg, #6c8eff, #8cabff);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 2px 8px rgba(108, 142, 255, 0.3);
+        }
+        .ai-message {
+            background: linear-gradient(145deg, rgba(255,255,255,0.4), rgba(255,255,255,0.2));
+            color: #1d1d1f;
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+        .loading-message {
+            color: #6e6e73;
+            text-align: center;
+            font-size: 14px;
+            padding: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Input Area */
+        .input-area {
+            display: flex;
+            gap: 10px;
+            padding: 15px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            position: relative;
+            z-index: 1;
+        }
+        /* Input Box - Liquid Glass */
+        .message-input {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 25px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+            /* Liquid Glass */
+            background: linear-gradient(145deg, rgba(255,255,255,0.25), rgba(255,255,255,0.1));
+            border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 
+                inset 0 1px 1px rgba(255,255,255,0.5),
+                0 1px 3px rgba(108, 142, 255, 0.1);
+        }
+        .message-input:focus {
+            border-color: rgba(108, 142, 255, 0.4);
+            box-shadow: 0 0 0 2px rgba(108, 142, 255, 0.15);
+        }
+        /* Send Button - Liquid Glass */
+        .send-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+            /* Liquid Glass */
+            background: linear-gradient(145deg, #6c8eff, #8cabff);
+            border: 1px solid rgba(255,255,255,0.35);
+            box-shadow: 
+                0 3px 10px rgba(108, 142, 255, 0.25),
+                inset 0 1px 1px rgba(255,255,255,0.3);
+            color: white;
+            overflow: hidden;
+        }
+        .send-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255,255,255,0.25), 
+                transparent
+            );
+            animation: liquidShine 4s infinite linear;
+        }
+        .send-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(108, 142, 255, 0.35);
+        }
+        .send-btn:active {
+            transform: translateY(0);
+        }
+        .send-btn:disabled {
+            background: linear-gradient(145deg, rgba(150, 170, 255,0.5), rgba(180, 200, 255,0.3));
+            border-color: rgba(255,255,255,0.2);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Selector Area */
+        .selector-area {
+            display: flex;
+            gap: 10px;
+            padding: 10px 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .selector {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            background: linear-gradient(145deg, rgba(255,255,255,0.25), rgba(255,255,255,0.1));
+            border: 1px solid rgba(255,255,255,0.4);
+            color: #1d1d1f;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .selector:focus {
+            border-color: rgba(108, 142, 255, 0.4);
+            box-shadow: 0 0 0 2px rgba(108, 142, 255, 0.15);
+        }
+
+        /* Original Animations */
+        @keyframes bgFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(40px, -30px); }
+            100% { transform: translate(0, 0); }
+        }
+        @keyframes particleFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, -15px) scale(1.1); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+        @keyframes textFadeIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+
+    <div class="content">
+        <h1 class="title">Welcome to MirrorWise ChatBot</h1>
+        
+        <div class="chat-container liquid-glass">
+            <div class="selector-area">
+                <select class="selector" id="apiSelector">
+                    <option value="original">API 1: free.v36.cm</option>
+                    <option value="new">API 2: api.gemai.cc</option>
+                </select>
+                <select class="selector" id="modelSelector"></select>
+            </div>
+            <div class="message-list" id="messageList">
+                <div class="message ai-message" id="welcomeMessage">Hello, I am your AI assistant. I can provide you with information consultation, question answering, and other services, always ready to assist you.</div>
+            </div>
+            <div class="input-area">
+                <input type="text" class="message-input liquid-glass" id="messageInput" placeholder="Please enter your question or need">
+                <button class="send-btn" id="sendBtn">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== API Configuration ==========
+        const APIS = {
+            original: {
+                name: "API 1",
+                baseUrl: "https://free.v36.cm",
+                apiKey: "sk-LeqgZVwdQ5pLxKOOEdB301C41d994b50B0E8D83bBe0f6e16",
+                chatEndpoint: "/v1/chat/completions",
+                models: ["gpt-4o-mini"],
+                defaultModel: "gpt-4o-mini"
+            },
+            new: {
+                name: "API 2",
+                baseUrl: "https://api.gemai.cc",
+                apiKey: "sk-82E5JBc82BiEJ3P9MkrZaOFJO0qPZHffQOh5xIlM0YX9hZ7g",
+                chatEndpoint: "/v1/chat/completions",
+                models: [
+                    "[满血A]gemini-3-pro-preview-thinking-512",
+                    "grok-4-deepsearch",
+                    "qwen3-reranker-8b",
+                    "deepseek-reasoner",
+                    "gpt-5.3-codex",
+                    "[满血G]gemini-3-pro-preview",
+                    "[官逆C]gemini-3-pro-preview",
+                    "[premium]gemini-2.5-pro",
+                    "minimax-m2.1",
+                    "[满血F]gemini-3.1-pro-preview",
+                    "deepseek-ocr",
+                    "[premium]gemini-2.5-flash",
+                    "[满血A]gemini-2.5-pro-search-maxthinking",
+                    "[官逆]kimi-k2.5",
+                    "qwen3-embedding-8b",
+                    "[满血A]gemini-3.1-flash-lite-preview-search-maxthinking",
+                    "[满血F]gemini-2.5-pro",
+                    "gpt-5.2-codex",
+                    "[特价]claude-sonnet-4-5-20250929-thinking",
+                    "[满血A]gemini-3.1-flash-lite-preview",
+                    "[福利]gemini-3.1-flash-lite-preview",
+                    "[官逆C]gemini-3-flash-preview",
+                    "grok-4",
+                    "claude-opus-4-6",
+                    "[福利]gemini-3-flash-preview",
+                    "[特价B]claude-opus-4-6",
+                    "deepseek-r1",
+                    "[官逆]glm-5",
+                    "[官逆]glm-5.1",
+                    "[满血D]gemini-3-pro-preview",
+                    "[官]gemini-3-pro-image-preview",
+                    "[满血A]gemini-2.5-pro",
+                    "kimi-k2-thinking",
+                    "[次]deepseek-v3.1-terminus",
+                    "[满血D]gemini-3.1-pro-preview",
+                    "claude-sonnet-4-5-20250929",
+                    "[官逆C]gemini-3.1-pro-preview",
+                    "[特价C]claude-sonnet-4-6",
+                    "deepseek-r1-0528",
+                    "minimax-m2.5",
+                    "[特价]claude-opus-4-5-20251101",
+                    "[特价B]claude-sonnet-4-20250514",
+                    "grok-420-thinking",
+                    "[官逆]deepseek-v3.2",
+                    "[premium]gemini-3-flash-preview",
+                    "[特价B]claude-opus-4-6-thinking",
+                    "[满血E]gemini-2.5-pro",
+                    "deepseek-v3.1-thinking",
+                    "grok-420-fast",
+                    "[满血A]gemini-2.5-flash",
+                    "[满血C]gemini-3.1-pro-preview",
+                    "[满血B]gemini-2.5-flash",
+                    "deepseek-v3.2",
+                    "glm-5",
+                    "[官逆]gpt-5-nano",
+                    "glm-5.1",
+                    "gemma-4-31b",
+                    "[特价C]claude-sonnet-4-5-20250929-thinking",
+                    "[官逆]kimi-k2-thinking",
+                    "[CodeA]gemini-3.1-pro-preview",
+                    "[特价]claude-sonnet-4-6-thinking",
+                    "[特价]claude-sonnet-4-5-20250929",
+                    "[满血C]gemini-3-pro-preview",
+                    "[满血B]gemini-3.1-pro-preview-thinking",
+                    "[官逆]qwen3-max-2025-10-20",
+                    "[满血A]gemini-2.5-pro-maxthinking",
+                    "[官逆]gemini-2.5-pro",
+                    "[特价C]claude-opus-4-5-20251101-thinking",
+                    "[满血F]gemini-3-pro-preview-thinking",
+                    "[特价B]claude-sonnet-4-6",
+                    "qwen3-coder-480b",
+                    "[满血B]gemini-3-flash-preview",
+                    "[官逆]gemini-3-flash-preview",
+                    "grok-4.1",
+                    "gpt-5.4",
+                    "[官逆B]gemini-3-pro-preview",
+                    "[官逆]gpt-4.1-mini",
+                    "[官]gemini-2.5-flash-image-preview",
+                    "[满血B]gemini-2.5-pro",
+                    "gpt-5",
+                    "grok-3",
+                    "deepseek-v3.2-thinking",
+                    "[官]gemini-2.5-flash-image",
+                    "[满血F]gemini-3.1-pro-preview-maxthinking",
+                    "[官逆]gemini-3.1-pro-preview",
+                    "gpt-5-codex",
+                    "[满血A]gemini-3-pro-preview-thinking-128",
+                    "[官逆B]gemini-3.1-pro-preview",
+                    "[满血A]gemini-3.1-pro-preview-maxthinking",
+                    "gemini-3.1-pro-preview",
+                    "[premium]gemini-3.1-pro-preview",
+                    "[特价]claude-opus-4-5-20251101-thinking",
+                    "kimi-k2.5",
+                    "[满血A]gemini-3.1-pro-preview-thinking-128",
+                    "[官逆]gpt-5-mini",
+                    "[官]gemini-3.1-flash-image-preview",
+                    "[满血A]gemini-3.1-flash-lite-preview-maxthinking",
+                    "[福利]gemini-3-flash-preview-thinking",
+                    "bge-m3",
+                    "[官逆B]gemini-3-pro-preview-thinking",
+                    "[满血G]gemini-2.5-pro",
+                    "[满血C]gemini-2.5-flash",
+                    "[满血B]gemini-3.1-pro-preview",
+                    "[满血F]gemini-3.1-pro-preview-thinking",
+                    "[满血A]gemini-3.1-pro-preview",
+                    "gpt-5.1-codex-max",
+                    "gpt-5.1-thinking",
+                    "gpt-image-1",
+                    "[满血E]gemini-3.1-pro-preview",
+                    "[特价B]claude-sonnet-4-5-20250929",
+                    "[满血D]gemini-2.5-pro",
+                    "[官逆]gemini-3-pro-preview",
+                    "[满血F]gemini-3-pro-preview",
+                    "[满血C]gemini-2.5-pro-thinking",
+                    "grok-420-agents",
+                    "glm-4.6",
+                    "[满血B]gemini-3-pro-preview",
+                    "deepseek-v3.1",
+                    "[官逆]gpt-5.2-high",
+                    "[满血F]gemini-3-pro-preview-maxthinking",
+                    "deepseek-chat",
+                    "[满血C]gemini-2.5-flash-thinking",
+                    "[特价]claude-opus-4-6-thinking",
+                    "[满血A]gemini-3-pro-preview-maxthinking",
+                    "[满血F]gemini-2.5-pro-thinking",
+                    "[特价]claude-sonnet-4-6",
+                    "gpt-5.1",
+                    "gpt-5.1-high",
+                    "[满血C]gemini-2.5-pro",
+                    "[满血F]gemini-3-flash-preview",
+                    "claude-haiku-4-5-20251001",
+                    "[特价]claude-opus-4-6-20260203",
+                    "[满血D]gemini-2.5-pro-maxthinking",
+                    "[特价C]claude-opus-4-6-thinking",
+                    "[满血A]gemini-3-pro-preview",
+                    "deepseek-v3",
+                    "[官逆]gpt-5.2",
+                    "[满血A]gemini-3.1-pro-preview-searching",
+                    "glm-4.7",
+                    "[满血A]gemini-3-flash-preview",
+                    "[CodeB]gemini-3.1-pro-preview",
+                    "[满血D]gemini-3-flash-preview",
+                    "[满血B]gemini-3-pro-preview-thinking",
+                    "claude-opus-4-7",
+                    "claude-sonnet-4-6",
+                    "grok-4.1-thinking",
+                    "gpt-5.2",
+                    "[官逆]gpt-4.1-nano",
+                    "[官逆]gpt-4o-mini",
+                    "[满血A]gemini-3-pro-preview-searching",
+                    "[次]deepseek-v3.2",
+                    "[满血A]gemini-3.1-pro-preview-thinking-512",
+                    "[特价C]claude-opus-4-6",
+                    "claude-opus-4-5-20251101",
+                    "[官逆]glm-4.7",
+                    "[满血G]gemini-3.1-pro-preview",
+                    "[满血E]gemini-3-pro-preview",
+                    "[特价B]claude-opus-4-5-20251101",
+                    "[官逆B]gemini-3.1-pro-preview-thinking",
+                    "[满血A]gemini-3.1-flash-lite-preview-searching",
+                    "[特价C]claude-sonnet-4-5-20250929",
+                    "gpt-5.1-codex"
+                ],
+                defaultModel: "[满血A]gemini-3-pro-preview-thinking-512"
+            }
+        };
+
+        const API_CONFIG = {
+            temperature: 0.85,
+            max_tokens: 2000
+        };
+
+        let currentAPI = "original";
+
+        // ========== DOM Element Acquisition ==========
+        const messageList = document.getElementById("messageList");
+        const messageInput = document.getElementById("messageInput");
+        const sendBtn = document.getElementById("sendBtn");
+        const apiSelector = document.getElementById("apiSelector");
+        const modelSelector = document.getElementById("modelSelector");
+        const welcomeMessage = document.getElementById("welcomeMessage");
+
+        // ========== Conversation History Management ==========
+        let conversationHistory = [
+            { 
+                role: "system", 
+                content: "You are a professional and reliable AI assistant. Your responses should be formal, appropriate, logically clear, and accurate. You should maintain an objective and neutral attitude, providing valuable information and advice to users. Avoid overly colloquial expressions and emoticons, keep language concise and clear." 
+            }
+        ];
+
+        // ========== Initialize Model Selector ==========
+        function initModelSelector() {
+            const api = APIS[currentAPI];
+            modelSelector.innerHTML = "";
+            api.models.forEach(model => {
+                const option = document.createElement("option");
+                option.value = model;
+                option.textContent = model;
+                if (model === api.defaultModel) {
+                    option.selected = true;
+                }
+                modelSelector.appendChild(option);
+            });
+            updateWelcomeMessage();
+        }
+
+        function updateWelcomeMessage() {
+            const api = APIS[currentAPI];
+            const model = modelSelector.value;
+            welcomeMessage.textContent = `Hello, I am your MirrorWise assistant, powered by ${model} model. I can provide you with information consultation, question answering, and other services, always ready to assist you.`;
+        }
+
+        // ========== Core Function: Send Message to API ==========
+        async function sendMessageToAPI(userMessage) {
+            if (!userMessage || !userMessage.trim()) return;
+            addMessageToUI("user", userMessage);
+            conversationHistory.push({ role: "user", content: userMessage });
+            messageInput.value = "";
+            sendBtn.disabled = true;
+            const loadingId = addLoadingToUI();
+
+            const api = APIS[currentAPI];
+            const model = modelSelector.value;
+
+            try {
+                const response = await fetch(`${api.baseUrl}${api.chatEndpoint}`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${api.apiKey}`
+                    },
+                    body: JSON.stringify({
+                        model: model,
+                        messages: conversationHistory,
+                        temperature: API_CONFIG.temperature,
+                        max_tokens: API_CONFIG.max_tokens
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({}));
+                    throw new Error(errorData.error?.message || `API request failed: ${response.status} ${response.statusText}`);
+                }
+                
+                const result = await response.json();
+                const aiReply = result.choices?.[0]?.message?.content || "Sorry, I could not generate a valid response, please try a different question.";
+                conversationHistory.push({ role: "assistant", content: aiReply });
+                removeLoadingFromUI(loadingId);
+                addMessageToUI("ai", aiReply);
+
+            } catch (error) {
+                removeLoadingFromUI(loadingId);
+                let errorMsg = `Error: ${error.message}`;
+                
+                if (error.message.includes("401") || error.message.includes("Unauthorized")) {
+                    errorMsg += "\n\nTip: API key authentication failed";
+                } else if (error.message.includes("429") || error.message.includes("rate limit")) {
+                    errorMsg += "\n\nTip: Request rate is too high, please try again later";
+                } else if (error.message.includes("network") || error.message.includes("fetch")) {
+                    errorMsg += "\n\nTip: Network connection error, please check your network settings";
+                }
+                
+                addMessageToUI("ai", errorMsg);
+            } finally {
+                sendBtn.disabled = false;
+                messageInput.focus();
+            }
+        }
+
+        // ========== UI Utility Functions ==========
+        function addMessageToUI(role, content) {
+            const messageDiv = document.createElement("div");
+            messageDiv.className = `message ${role === "user" ? "user-message" : "ai-message"}`;
+            const formattedContent = content
+                .replace(/\n/g, "<br>")
+                .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+                .replace(/\*(.*?)\*/g, "<em>$1</em>");
+            messageDiv.innerHTML = formattedContent;
+            messageList.appendChild(messageDiv);
+            setTimeout(() => {
+                messageList.scrollTo({
+                    top: messageList.scrollHeight,
+                    behavior: "smooth"
+                });
+            }, 100);
+        }
+
+        function addLoadingToUI() {
+            const loadingDiv = document.createElement("div");
+            loadingDiv.className = "loading-message";
+            loadingDiv.id = `loading-${Date.now()}`;
+            loadingDiv.textContent = "Processing your request...";
+            messageList.appendChild(loadingDiv);
+            messageList.scrollTop = messageList.scrollHeight;
+            return loadingDiv.id;
+        }
+
+        function removeLoadingFromUI(loadingId) {
+            const loadingDiv = document.getElementById(loadingId);
+            if (loadingDiv) loadingDiv.remove();
+        }
+
+        // ========== Event Bindings ==========
+        sendBtn.addEventListener("click", () => {
+            const inputText = messageInput.value.trim();
+            if (inputText && !sendBtn.disabled) {
+                sendMessageToAPI(inputText);
+            }
+        });
+
+        messageInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                const inputText = messageInput.value.trim();
+                if (inputText && !sendBtn.disabled) {
+                    sendMessageToAPI(inputText);
+                }
+            }
+        });
+
+        apiSelector.addEventListener("change", () => {
+            currentAPI = apiSelector.value;
+            initModelSelector();
+        });
+
+        modelSelector.addEventListener("change", () => {
+            updateWelcomeMessage();
+        });
+
+        window.addEventListener("DOMContentLoaded", function() {
+            initModelSelector();
+            messageInput.focus();
+        });
+        window.onload = function() {
+            messageInput.focus();
+        };
+    </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"5cad2290f14549328ce841515c22851d","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"5cad2290f14549328ce841515c22851d","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

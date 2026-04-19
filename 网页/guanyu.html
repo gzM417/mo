@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN"> <!-- 适配中文场景，提升浏览器识别度 -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0"> <!-- 优化移动端显示 -->
+    <title>关于我们 - 魔镜智言</title> <!-- 明确页面标题，强化品牌关联 -->
+    <style>
+        /* 基础样式：统一视觉风格，提升可读性 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif; /* 优先中文显示，避免乱码 */
+        }
+        body {
+            max-width: 900px; /* 限制最大宽度，避免大屏幕文字过宽 */
+            margin: 0 auto; /* 水平居中，聚焦内容区 */
+            padding: 45px 25px; /* 上下留白，左右适配移动端 */
+            line-height: 1.8; /* 行高优化，减少阅读疲劳 */
+            color: #333; /* 正文深灰，兼顾清晰与柔和 */
+            background: linear-gradient(145deg, #f0f4ff, #e8ecff);
+        }
+        /* 主标题样式：突出品牌，居中醒目 */
+        .brand-title {
+            font-size: 28px;
+            color: #222;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .brand-slogan {
+            text-align: center;
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+        /* 章节标题样式：强化层级，便于定位 */
+        .section-heading {
+            font-size: 20px;
+            color: #222;
+            margin: 50px 0 22px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #0066cc; /* 底部蓝色边框，突出章节分隔 */
+            display: inline-block; /* 边框随文字宽度，不占满行 */
+        }
+        /* 子章节标题样式：区分二级内容 */
+        .sub-section-heading {
+            font-size: 18px;
+            color: #222;
+            margin: 35px 0 18px;
+            font-weight: 600;
+        }
+        /* 段落样式：两端对齐，提升整洁度 */
+        p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        /* 列表样式：清晰缩进，避免内容混淆 */
+        ul {
+            margin: 15px 0 25px 30px; /* 左侧缩进，与正文区分 */
+        }
+        li {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+        /* 关键信息高亮：突出核心内容（如公司名、邮箱、政策链接） */
+        .key-info {
+            color: #0066cc;
+            font-weight: 600;
+        }
+        /* 团队与未来板块：添加浅背景，提升视觉层次 */
+        .team-section, .future-section {
+            padding: 25px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.5), rgba(255,255,255,0.3));
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.6);
+            margin: 30px 0;
+        }
+        /* 联系方式样式：清晰罗列，便于查看 */
+        .contact-list {
+            list-style: none; /* 去掉默认列表符号 */
+            margin: 20px 0;
+        }
+        .contact-list li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+        .contact-list li:before {
+            content: "✓"; /* 自定义符号，替代默认列表项 */
+            color: #0066cc;
+            position: absolute;
+            left: 0;
+        }
+        /* 底部更新信息：弱化但明确 */
+        .update-date {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #eee; /* 顶部横线，分隔主体与底部 */
+        }
+        /* 移动端适配：小屏幕自动调整字体与间距 */
+        @media (max-width: 480px) {
+            .brand-title {
+                font-size: 24px;
+            }
+            .section-heading {
+                font-size: 18px;
+            }
+            .sub-section-heading {
+                font-size: 17px;
+            }
+            p, li, .brand-slogan, .contact-list li {
+                font-size: 15px;
+            }
+            .team-section, .future-section {
+                padding: 18px; /* 缩小移动端内边距，节省空间 */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 品牌标题与口号 -->
+    <h1 class="brand-title">关于我们：魔镜智言</h1>
+    <div class="brand-slogan">让智能对话，伴你每一步</div>
+
+    <!-- 品牌简介：核心身份与使命 -->
+    <p>
+        魔镜智言，是由<span class="key-info">人机科技有限公司</span>（注册地：<span class="key-info">地球</span>）自主研发的AI智能对话服务平台。自诞生以来，我们始终以“让智能交互更贴近需求、让高效决策更简单易得”为核心使命，致力于为每一位用户提供安全、实用、个性化的AI对话体验，成为你生活、工作与学习中的“智能伙伴”。
+    </p>
+
+    <!-- 第一章：我们的初心 -->
+    <h2 class="section-heading">我们的初心：为何打造魔镜智言？</h2>
+    <p>
+        在AI技术快速发展的今天，我们发现许多智能对话工具要么过于复杂（需专业操作），要么缺乏温度（机械回复），要么存在隐私泄露风险。于是，我们团队从“用户真实需求”出发，希望打造一款——
+    </p>
+    <ul>
+        <li>不用“懂技术”也能轻松上手的AI工具；</li>
+        <li>能记住你的偏好、贴合你习惯的“专属对话助手”；</li>
+        <li>既安全合规，又能真正解决问题（如内容创作、日常问答、职场辅助）的实用平台。</li>
+    </ul>
+    <p>这便是魔镜智言的起点：用技术简化复杂，用温度连接用户。</p>
+
+    <!-- 第二章：核心优势 -->
+    <h2 class="section-heading">魔镜智言的核心优势：你能获得什么？</h2>
+    <p>我们不追求“炫技式”的功能，只聚焦“有用、好用、安全”三大核心，让AI服务落地到每一个具体场景：</p>
+
+    <h3 class="sub-section-heading">1. 多场景适配，覆盖你的多元需求</h3>
+    <p>
+        无论是日常的“生活小疑问”（如“如何做一道家常菜”“旅行攻略规划”），还是工作中的“效率需求”（如“写一份会议纪要”“优化文案逻辑”），亦或是学习中的“知识辅助”（如“解释一个专业概念”“整理知识点框架”），魔镜智言都能快速响应，生成贴合场景的实用内容。
+    </p>
+
+    <h3 class="sub-section-heading">2. 个性化体验，越用越“懂你”</h3>
+    <p>
+        通过智能学习你的对话偏好（如语言风格、内容深度），魔镜智言会逐步优化回复逻辑——比如你习惯简洁的职场话术，它会避免冗余表达；你喜欢详细的步骤说明，它会拆解关键节点，让每一次对话都“合你心意”。
+    </p>
+
+    <h3 class="sub-section-heading">3. 安全合规，守护你的每一份信任</h3>
+    <p>
+        我们深知“隐私”是用户的核心关切。魔镜智言严格遵循《中华人民共和国个人信息保护法》《网络安全法》等法规，对话数据全程HTTPS加密传输，敏感信息脱敏存储，且绝不滥用用户数据（详情可参考<span class="key-info">《魔镜智言隐私政策》</span>）。你的每一次交互，都在安全的保护范围内。
+    </p>
+
+    <h3 class="sub-section-heading">4. 高效响应，拒绝“等待成本”</h3>
+    <p>
+        依托优化后的AI算法模型，魔镜智言能在毫秒级时间内生成回复，无论是长文本创作还是短问题解答，都无需长时间等待，帮你节省时间、提升效率。
+    </p>
+
+    <!-- 第三章：我们的团队 -->
+    <div class="team-section">
+        <h2 class="section-heading">我们的团队：专业与温度并存</h2>
+        <p>
+            魔镜智言的核心团队，由深耕AI算法、产品设计、隐私安全领域的资深从业者组成——既有来自头部科技企业的算法工程师，也有专注用户体验的产品团队，更有熟悉数据合规的法务专家。
+        </p>
+        <p>
+            我们始终坚持“技术驱动+用户为中心”：技术上，持续迭代模型，让AI更智能；体验上，倾听每一条用户反馈（你可通过“设置-帮助中心”提交建议），让产品更贴合需求。我们相信，好的AI产品，不止有“技术的硬度”，更有“服务的温度”。
+        </p>
+    </div>
+
+    <!-- 第四章：未来规划 -->
+    <div class="future-section">
+        <h2 class="section-heading">未来：与你一起，让智能更有价值</h2>
+        <p>
+            魔镜智言不会止步于“对话工具”。未来，我们计划在现有基础上，逐步拓展更多实用功能（如多语言对话、行业定制模板等），同时持续强化隐私保护技术，让AI服务既能“帮你做事”，又能“让你放心”。
+        </p>
+        <p>
+            我们深知，魔镜智言的成长，离不开每一位用户的支持与反馈。如果你有任何建议、疑问，或想了解更多关于我们的动态，欢迎通过以下方式联系我们：
+        </p>
+        <ul class="contact-list">
+            <li>官方邮箱：<span class="key-info">gzM15585037137@126.com</span></li>
+            <li>App内反馈：打开魔镜智言→进入“设置”→点击“帮助中心-意见反馈”</li>
+        </ul>
+        <p style="font-weight: 500; color: #222;">感谢你选择魔镜智言，愿我们的智能对话，能陪你在生活与工作中，走得更稳、更远。</p>
+        <p style="text-align: right; margin-top: 30px; color: #666;">——魔镜智言团队 敬上</p>
+    </div>
+
+    <!-- 底部更新日期 -->
+    <div class="update-date">（最后更新：2030年9月14日）</div>
+</body>
+</html>

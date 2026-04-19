@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>求助捐米</title>
+    <style>
+        /* 全局样式重置与基础设置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 页面主体美化：温暖背景+居中布局 */
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fff8e6, #fff0d0); /* 浅米色背景，贴合“米”主题，柔和不刺眼 */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: "Microsoft YaHei", Arial, sans-serif; /* 适配中文显示 */
+        }
+
+        .liquid-glass-wrap {
+            background: linear-gradient(145deg, rgba(255,255,255,0.5), rgba(255,255,255,0.3));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.6);
+            border-radius: 20px;
+            padding: 30px;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .rice-img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+            margin-bottom: 28px;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        /* 文字美化：突出主题+情绪传递 */
+        .request-text {
+            font-size: 26px; /* 字号微调，更醒目 */
+            font-weight: 600; /* 加粗突出 */
+            color: #8b4513; /* 深棕色，贴合“米”的自然色调 */
+            text-align: center;
+            letter-spacing: 1.2px; /* 字间距优化，阅读更舒适 */
+            text-shadow: 0 1px 2px rgba(139, 69, 19, 0.1); /* 轻微文字阴影，更有质感 */
+        }
+
+        /* 哭的表情单独优化：增加大小，强化情绪 */
+        .cry-emoji {
+            font-size: 32px;
+            margin-left: 10px;
+            vertical-align: middle; /* 表情与文字垂直居中，更协调 */
+        }
+
+        /* 响应式适配：小屏幕优化 */
+        @media (max-width: 480px) {
+            .request-text {
+                font-size: 22px; /* 小屏幕缩小字号，避免溢出 */
+            }
+            .rice-img {
+                max-width: 380px; /* 小屏幕限制图片宽度，更适配手机 */
+                border-radius: 10px; /* 小屏幕圆角稍小，更精致 */
+            }
+            .cry-emoji {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="liquid-glass-wrap">
+    <img src="tu/14.png" alt="需要帮助的米相关图片" class="rice-img">
+    
+    <!-- 目标文字：已保留“给我捐点米吧 | 哭 |”，并用emoji强化情绪 -->
+    <div class="request-text">
+        给我捐点米吧 | <span class="cry-emoji">😭</span>
+    </div>
+    </div>
+</body>
+</html>
